@@ -1,0 +1,67 @@
+**Acción de servicio del grupo**
+
+*Capilla de San Juan Bosco · Jóvenes de 17 a 29 años*
+
+| *Nota importante: las actividades de este plan son orientativas. Pueden recorrerse, ajustarse o no llevarse a cabo según los momentos del calendario y los tiempos de la Iglesia (tiempos litúrgicos, celebraciones y actividades de la comunidad) o por actividades adicionales que vayan surgiendo.* |
+|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+
+Fase: Fase 3 — Formación integral y gradual
+
+Tipo de sesión: Servicio
+
+Duración: 120 minutos (sábado de 10:00 a 12:00, salvo indicación de la comunidad)
+
+Citas bíblicas (Biblia católica): Lc 10,25-37
+
+Material de apoyo: [<u>Material de apoyo · Julio · Sesión 3</u>](https://docs.google.com/document/d/1PyIM09hJvjFwdJAzsxSBCxXB056uLaWXzjyyguO1BZo/edit)
+
+Responsable: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+## Objetivo
+
+Realizar la acción de servicio planeada y evaluar lo aprendido.
+
+## Dios como piedra angular
+
+Servimos con las manos, pero desde Cristo: “Vete y haz tú lo mismo”.
+
+## Desarrollo de la sesión
+
+| **Horario**   | **Momento**            | **Qué se hace**                                                                                |
+|---------------|------------------------|------------------------------------------------------------------------------------------------|
+| 10:00 – 10:10 | Bienvenida y oración   | Recibir a cada joven por su nombre. Oración inicial (ver material de apoyo).                   |
+| 10:10 – 10:25 | Rompehielos            | Fotografía mental: Al terminar el servicio, cada joven describe la imagen que más se le quedó. |
+| 10:25 – 11:05 | Mesa de diálogo        | Grupos pequeños con las preguntas Ver – Juzgar – Actuar.                                       |
+| 11:05 – 11:25 | Aporte formativo       | Ideas clave a partir de la Palabra de Dios (ver abajo).                                        |
+| 11:25 – 11:45 | Compromiso             | Cada joven escribe su compromiso de la semana.                                                 |
+| 11:45 – 12:00 | Oración final y avisos | Oración de cierre y convivencia breve.                                                         |
+
+## Preguntas para la mesa de diálogo
+
+> **• Ver:** ¿Qué vimos y vivimos hoy?
+>
+> **• Juzgar:** ¿Quién fue mi prójimo hoy, como en la parábola del buen samaritano?
+>
+> **• Actuar:** ¿Cómo podemos dar continuidad a este servicio?
+
+## Aporte formativo: ideas clave
+
+> • Servir “con” las personas, no “para la foto”.
+>
+> • Respetar la dignidad y la privacidad de quienes atendemos.
+>
+> • Evaluar para mejorar y dar continuidad.
+
+## Compromiso de la semana
+
+Escribir lo que aprendí sirviendo.
+
+## Materiales necesarios
+
+> • Materiales según el servicio elegido
+>
+> • Lista de asistentes
+
+## Notas para quien facilita
+
+El tipo de servicio y su horario se definen con el grupo y la comunidad; puede ocupar el espacio de la sesión ordinaria.
