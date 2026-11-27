@@ -24,7 +24,7 @@ create table if not exists ruta_sesiones (
   orden int not null,
   mes text not null,
   fase text,
-  numero int not null,
+  numero int,
   tipo text not null,
   tema text not null,
   objetivo text,
