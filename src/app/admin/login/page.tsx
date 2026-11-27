@@ -4,6 +4,17 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { loginAdmin, isAdminAutenticado } from "@/lib/storage";
 
+function destinoTrasLogin() {
+  if (typeof window === "undefined") return "/admin";
+  const next = new URLSearchParams(window.location.search).get("next");
+  if (!next || !next.startsWith("/ruta-2028")) return "/admin";
+  const resto = next.slice("/ruta-2028".length);
+  if (resto !== "" && !resto.startsWith("/") && !resto.startsWith("?") && !resto.startsWith("#")) {
+    return "/admin";
+  }
+  return next;
+}
+
 export default function AdminLoginPage() {
   const router = useRouter();
   const [usuario, setUsuario] = useState("");
@@ -12,7 +23,7 @@ export default function AdminLoginPage() {
 
   useEffect(() => {
     if (isAdminAutenticado()) {
-      router.replace("/admin");
+      router.replace(destinoTrasLogin());
     }
   }, [router]);
 
@@ -20,7 +31,7 @@ export default function AdminLoginPage() {
     e.preventDefault();
     setError("");
     if (loginAdmin(usuario, password)) {
-      router.push("/admin");
+      router.push(destinoTrasLogin());
     } else {
       setError("Usuario o contraseña incorrectos");
     }

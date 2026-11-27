@@ -353,6 +353,11 @@ export function isAdminAutenticado(): boolean {
   return localStorage.getItem(KEY_ADMIN) === "true";
 }
 
+export function claveAdminGuardada(): string {
+  if (typeof window === "undefined") return "";
+  return sessionStorage.getItem(KEY_ADMIN_SECRET) || "";
+}
+
 export function loginAdmin(usuario: string, password: string): boolean {
   const userOk = process.env.NEXT_PUBLIC_ADMIN_USER || "admin";
   const passOk = process.env.NEXT_PUBLIC_ADMIN_PASSWORD || "iglesia2026";

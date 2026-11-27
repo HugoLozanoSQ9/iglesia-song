@@ -43,6 +43,13 @@ export default function Header() {
             Inicio
           </Link>
           <Link
+            href="/ruta-2028"
+            className={`px-3 sm:px-4 py-2 rounded-lg text-sm font-medium transition-colors
+              ${pathname.startsWith("/ruta-2028") ? "bg-sky-100 text-sky-800" : "text-slate-600 hover:bg-slate-100"}`}
+          >
+            Ruta 2028
+          </Link>
+          <Link
             href="/misa"
             className={`px-3 sm:px-4 py-2 rounded-lg text-sm font-medium transition-colors
               ${pathname.startsWith("/misa") ? "bg-sky-100 text-sky-800" : "text-slate-600 hover:bg-slate-100"}`}
