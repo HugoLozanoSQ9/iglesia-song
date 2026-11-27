@@ -350,7 +350,9 @@ async function persistLocal(
 
 export function isAdminAutenticado(): boolean {
   if (typeof window === "undefined") return false;
-  return localStorage.getItem(KEY_ADMIN) === "true";
+  const activo = localStorage.getItem(KEY_ADMIN) === "true";
+  const clave = sessionStorage.getItem(KEY_ADMIN_SECRET) || "";
+  return activo && clave.length > 0;
 }
 
 export function claveAdminGuardada(): string {

@@ -1,8 +1,23 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
+import { hayAvisoSesion, limpiarAvisoSesion } from "@/lib/ruta-cliente";
 import { loginAdmin, isAdminAutenticado } from "@/lib/storage";
+
+const AVISO = "La sesión no coincide con el servidor. Entra de nuevo.";
+
+function suscribirAviso() {
+  return () => {};
+}
+
+function avisoEnServidor() {
+  return "";
+}
+
+function avisoEnCliente() {
+  return hayAvisoSesion() ? AVISO : "";
+}
 
 function destinoTrasLogin() {
   if (typeof window === "undefined") return "/admin";
@@ -19,16 +34,16 @@ export default function AdminLoginPage() {
   const router = useRouter();
   const [usuario, setUsuario] = useState("");
   const [password, setPassword] = useState("");
+  const aviso = useSyncExternalStore(suscribirAviso, avisoEnCliente, avisoEnServidor);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    if (isAdminAutenticado()) {
-      router.replace(destinoTrasLogin());
-    }
-  }, [router]);
+    if (!aviso && isAdminAutenticado()) router.replace(destinoTrasLogin());
+  }, [router, aviso]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    limpiarAvisoSesion();
     setError("");
     if (loginAdmin(usuario, password)) {
       router.push(destinoTrasLogin());
@@ -73,8 +88,8 @@ export default function AdminLoginPage() {
             />
           </div>
 
-          {error && (
-            <p className="text-red-600 text-sm bg-red-50 px-4 py-2 rounded-lg">{error}</p>
+          {(error || aviso) && (
+            <p className="text-red-600 text-sm bg-red-50 px-4 py-2 rounded-lg">{error || aviso}</p>
           )}
 
           <button
