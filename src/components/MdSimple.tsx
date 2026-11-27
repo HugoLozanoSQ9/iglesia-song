@@ -2,12 +2,13 @@ import { ReactNode } from "react";
 import { urlHttp } from "@/lib/ruta-tipos";
 
 function inline(texto: string): ReactNode[] {
+  const limpio = texto.replace(/<\/?u>/gi, "");
   const nodos: ReactNode[] = [];
   const patron = /\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*|\*([^*]+)\*/g;
   let cursor = 0;
   let match: RegExpExecArray | null;
-  while ((match = patron.exec(texto))) {
-    if (match.index > cursor) nodos.push(texto.slice(cursor, match.index));
+  while ((match = patron.exec(limpio))) {
+    if (match.index > cursor) nodos.push(limpio.slice(cursor, match.index));
     if (match[1] && match[2]) {
       const href = urlHttp(match[2]);
       nodos.push(
@@ -26,7 +27,7 @@ function inline(texto: string): ReactNode[] {
     }
     cursor = match.index + match[0].length;
   }
-  if (cursor < texto.length) nodos.push(texto.slice(cursor));
+  if (cursor < limpio.length) nodos.push(limpio.slice(cursor));
   return nodos;
 }
 
