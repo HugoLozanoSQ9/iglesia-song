@@ -108,3 +108,96 @@ export function idSesionHoja(raw: FilaHoja): string {
   if (typeof raw.tema === "string" && raw.tema.startsWith("Hora santa")) return `${mes}-hora-santa`;
   throw new Error(`Sesión sin id estable: ${raw.mes} ${raw.tema}`);
 }
+
+export const CARGOS_SUGERIDOS = ["Secretario", "Tesorero", "Encargado de espiritualidad"] as const;
+
+export const ESTADOS_COMPROMISO = ["pendiente", "cumplido", "no cumplido"] as const;
+export type EstadoCompromiso = (typeof ESTADOS_COMPROMISO)[number];
+
+export type JovenRuta = {
+  id: string;
+  nombre: string;
+  fecha_nacimiento: string | null;
+  contacto: string | null;
+  fecha_ingreso: string | null;
+  activo: boolean;
+  cargo: string | null;
+  notas: string | null;
+  creado_en: string;
+};
+
+export type MarcaAsistencia = {
+  joven_id: string;
+  sesion_id: string;
+  presente: boolean;
+};
+
+export type CompromisoRuta = {
+  id: string;
+  joven_id: string;
+  sesion_id: string | null;
+  texto: string;
+  estado: EstadoCompromiso;
+  creado_en: string;
+};
+
+export type SeguimientoRuta = {
+  id: string;
+  joven_id: string;
+  nota: string;
+  creado_en: string;
+};
+
+export function esUuid(valor: string): boolean {
+  return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(valor);
+}
+
+export function esIdSesion(valor: string): boolean {
+  return /^[a-z0-9-]{1,80}$/.test(valor);
+}
+
+export function esEstadoCompromiso(valor: string): valor is EstadoCompromiso {
+  return (ESTADOS_COMPROMISO as readonly string[]).includes(valor);
+}
+
+export function etiquetaCompromiso(estado: string): string {
+  if (estado === "pendiente") return "Pendiente";
+  if (estado === "cumplido") return "Cumplido";
+  if (estado === "no cumplido") return "No cumplido";
+  return estado;
+}
+
+export function fechaOVacia(valor: unknown): string | null | undefined {
+  if (valor === null || valor === undefined || valor === "") return null;
+  if (typeof valor !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(valor)) return undefined;
+  return valor;
+}
+
+export function textoOVacio(valor: unknown, max: number): string | null | undefined {
+  if (valor === null || valor === undefined || valor === "") return null;
+  if (typeof valor !== "string") return undefined;
+  const limpio = valor.trim().slice(0, max);
+  return limpio || null;
+}
+
+export function fechaHoraMexico(iso: string): string {
+  const fecha = new Date(iso);
+  if (Number.isNaN(fecha.getTime())) return iso;
+  return new Intl.DateTimeFormat("es-MX", {
+    timeZone: "America/Mexico_City",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(fecha);
+}
+
+export function textoPorcentaje(presentes: number, tomadas: number): string {
+  if (tomadas <= 0) return "Aún no hay pase de lista.";
+  const pct = Math.round((presentes * 100) / tomadas);
+  return `${presentes} de ${tomadas} pases. ${pct}%.`;
+}
+
+export function tituloSesion(sesion: Pick<SesionRuta, "mes" | "numero" | "tema">): string {
+  const numero = sesion.numero ? `Sesión ${sesion.numero}. ` : "";
+  return `${sesion.mes}: ${numero}${sesion.tema}`;
+}

@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { adminAutorizado, respuestaNoAutorizado } from "@/lib/ruta-auth";
 import { SIN_SERVICIO, getRutaDb } from "@/lib/ruta-db";
 import { cargarSesiones, leerMarkdown } from "@/lib/ruta-plan";
-import { esEstadoRuta, SesionRuta } from "@/lib/ruta-tipos";
+import { esEstadoRuta, esUuid, SesionRuta } from "@/lib/ruta-tipos";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -40,10 +40,16 @@ export async function PATCH(req: NextRequest, ctx: Ctx) {
     estado?: string;
     fecha?: string | null;
     notas?: string | null;
+    responsable_id?: string | null;
   } | null;
   if (!body) return NextResponse.json({ error: "El cuerpo no es válido." }, { status: 400 });
 
-  const cambios: { estado?: string; fecha?: string | null; notas?: string | null } = {};
+  const cambios: {
+    estado?: string;
+    fecha?: string | null;
+    notas?: string | null;
+    responsable_id?: string | null;
+  } = {};
   if (body.estado !== undefined) {
     if (!esEstadoRuta(body.estado)) {
       return NextResponse.json({ error: "Estado no reconocido." }, { status: 400 });
@@ -61,6 +67,22 @@ export async function PATCH(req: NextRequest, ctx: Ctx) {
       return NextResponse.json({ error: "Las notas no son válidas." }, { status: 400 });
     }
     cambios.notas = body.notas === null ? null : body.notas.slice(0, 4000);
+  }
+  if (body.responsable_id !== undefined) {
+    const responsable = body.responsable_id === "" ? null : body.responsable_id;
+    if (responsable !== null && (typeof responsable !== "string" || !esUuid(responsable))) {
+      return NextResponse.json({ error: "El responsable no es válido." }, { status: 400 });
+    }
+    if (responsable) {
+      const { data: joven, error: errorJoven } = await db
+        .from("ruta_jovenes")
+        .select("id")
+        .eq("id", responsable)
+        .maybeSingle();
+      if (errorJoven) return NextResponse.json({ error: errorJoven.message }, { status: 500 });
+      if (!joven) return NextResponse.json({ error: "Ese joven no está en la lista." }, { status: 400 });
+    }
+    cambios.responsable_id = responsable;
   }
   if (!Object.keys(cambios).length) {
     return NextResponse.json({ error: "Nada que guardar." }, { status: 400 });
