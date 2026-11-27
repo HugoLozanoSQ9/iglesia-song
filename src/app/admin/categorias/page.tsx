@@ -29,7 +29,7 @@ export default function AdminCategoriasPage() {
       router.replace("/admin/login");
       return;
     }
-    void cargar();
+    void Promise.resolve().then(cargar);
   }, [router]);
 
   const renumerar = (lista: Categoria[]) =>

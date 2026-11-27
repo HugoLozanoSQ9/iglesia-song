@@ -417,7 +417,7 @@ export function cancionATexto(cancion: Cancion): string {
           else chars.push(acorde[k]);
         }
       }
-      let chordLine = chars.join("");
+      const chordLine = chars.join("");
       const width = Math.max(texto.length, chordLine.length, 1);
       cParts.push(chordLine.padEnd(width));
       lParts.push(texto.padEnd(width));

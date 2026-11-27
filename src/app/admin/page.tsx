@@ -34,7 +34,7 @@ export default function AdminPage() {
       router.replace("/admin/login");
       return;
     }
-    cargar();
+    void Promise.resolve().then(cargar);
   }, [router]);
 
   const handleEliminar = async (id: string, titulo: string) => {

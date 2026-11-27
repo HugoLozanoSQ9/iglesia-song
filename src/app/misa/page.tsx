@@ -18,7 +18,7 @@ export default function MisasPage() {
   };
 
   useEffect(() => {
-    void cargar();
+    void Promise.resolve().then(cargar);
   }, []);
 
   const handleEliminar = async (id: string, titulo: string) => {

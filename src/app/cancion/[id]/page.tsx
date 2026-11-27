@@ -25,7 +25,7 @@ function CancionContent() {
     return (
       <div className="max-w-3xl mx-auto px-4 py-16 text-center">
         <p className="text-xl text-slate-600">Canción no encontrada</p>
-        <Link href="/" className="mt-4 inline-block text-sky-600 hover:underline">
+        <Link href="/cantos" className="mt-4 inline-block text-sky-600 hover:underline">
           Volver al inicio
         </Link>
       </div>

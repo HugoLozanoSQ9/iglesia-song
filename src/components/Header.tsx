@@ -3,19 +3,22 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { isAdminAutenticado, logoutAdmin } from "@/lib/storage";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
+
+function suscribirAdmin() {
+  return () => {};
+}
+
+function adminEnServidor() {
+  return false;
+}
 
 export default function Header() {
   const pathname = usePathname();
-  const [isAdmin, setIsAdmin] = useState(false);
-
-  useEffect(() => {
-    setIsAdmin(isAdminAutenticado());
-  }, [pathname]);
+  const isAdmin = useSyncExternalStore(suscribirAdmin, isAdminAutenticado, adminEnServidor);
 
   const handleLogout = () => {
     logoutAdmin();
-    setIsAdmin(false);
     window.location.href = "/";
   };
 
@@ -24,7 +27,7 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
       <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2 group">
+        <Link href="/cantos" className="flex items-center gap-2 group">
           <span className="text-2xl">⛪</span>
           <span className="font-bold text-xl text-slate-800 group-hover:text-sky-700 transition-colors">
             Cancionero
@@ -33,9 +36,9 @@ export default function Header() {
 
         <nav className="flex items-center gap-2 sm:gap-3 flex-wrap justify-end">
           <Link
-            href="/"
+            href="/cantos"
             className={`px-3 sm:px-4 py-2 rounded-lg text-sm font-medium transition-colors
-              ${pathname === "/" ? "bg-sky-100 text-sky-800" : "text-slate-600 hover:bg-slate-100"}`}
+              ${pathname === "/cantos" ? "bg-sky-100 text-sky-800" : "text-slate-600 hover:bg-slate-100"}`}
           >
             Inicio
           </Link>
