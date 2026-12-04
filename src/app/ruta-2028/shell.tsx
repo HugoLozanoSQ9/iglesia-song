@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useSyncExternalStore } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useSyncExternalStore } from "react";
 import { isAdminAutenticado } from "@/lib/storage";
 import { loginRuta } from "@/lib/ruta-cliente";
 
@@ -25,29 +25,18 @@ export default function RutaShell({ children }: { children: React.ReactNode }) {
   const enCalendario = pathname === "/ruta-2028" || pathname.startsWith("/ruta-2028/sesion");
   const secciones = [
     { href: "/ruta-2028", texto: "Calendario", activo: enCalendario },
-    { href: "/ruta-2028/jovenes", texto: "Jóvenes", activo: pathname.startsWith("/ruta-2028/jovenes") },
     { href: "/ruta-2028/asistencia", texto: "Asistencia", activo: pathname.startsWith("/ruta-2028/asistencia") },
     { href: "/ruta-2028/cargos", texto: "Cargos", activo: pathname.startsWith("/ruta-2028/cargos") },
     { href: "/ruta-2028/compromisos", texto: "Compromisos", activo: pathname.startsWith("/ruta-2028/compromisos") },
   ];
+  const router = useRouter();
 
-  if (!enNavegador) {
+  useEffect(() => {
+    if (enNavegador && !esAdmin) router.replace(loginRuta(pathname || "/ruta-2028"));
+  }, [enNavegador, esAdmin, pathname, router]);
+
+  if (!enNavegador || !esAdmin) {
     return <p className="max-w-6xl mx-auto px-4 py-8 text-slate-600">Cargando la ruta…</p>;
-  }
-
-  if (!esAdmin) {
-    return (
-      <div className="max-w-6xl mx-auto px-4 py-8">
-        <h1 className="text-2xl font-bold text-slate-800">Ruta 2028</h1>
-        <p className="mt-2 max-w-xl text-slate-600">La ruta es solo para quien coordina el grupo.</p>
-        <Link
-          href={loginRuta(pathname || "/ruta-2028")}
-          className="mt-6 inline-flex items-center justify-center rounded-lg bg-sky-700 px-4 font-medium text-white"
-        >
-          Entrar
-        </Link>
-      </div>
-    );
   }
 
   return (

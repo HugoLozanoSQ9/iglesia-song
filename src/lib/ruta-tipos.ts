@@ -173,6 +173,17 @@ export function fechaOVacia(valor: unknown): string | null | undefined {
   return valor;
 }
 
+export function edadCumplida(nacimiento: string, hoy: string): number | null {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(nacimiento) || !/^\d{4}-\d{2}-\d{2}$/.test(hoy)) return null;
+  const nacio = new Date(`${nacimiento}T00:00:00Z`);
+  if (Number.isNaN(nacio.getTime()) || nacio.toISOString().slice(0, 10) !== nacimiento) return null;
+  const [anio, mes, dia] = nacimiento.split("-").map(Number);
+  const [hoyAnio, hoyMes, hoyDia] = hoy.split("-").map(Number);
+  let edad = hoyAnio - anio;
+  if (hoyMes < mes || (hoyMes === mes && hoyDia < dia)) edad -= 1;
+  return edad;
+}
+
 export function textoOVacio(valor: unknown, max: number): string | null | undefined {
   if (valor === null || valor === undefined || valor === "") return null;
   if (typeof valor !== "string") return undefined;

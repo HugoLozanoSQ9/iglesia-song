@@ -100,9 +100,6 @@ export default function AdminLoginPage() {
           </button>
         </form>
 
-        <p className="mt-6 text-center text-xs text-slate-400">
-          Credenciales por defecto: <strong>admin</strong> / <strong>iglesia2026</strong>
-        </p>
       </div>
     </div>
   );
